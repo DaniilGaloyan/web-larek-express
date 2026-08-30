@@ -2,6 +2,7 @@ import { Request, Response, NextFunction } from 'express';
 import Product from '../models/product';
 import BadRequestError from '../errors/bad-request-error';
 import ConflictError from '../errors/conflict-error';
+import { HttpSuccess } from '../http-status';
 
 // GET /product — возвращает все товары
 export const getProducts = async (
@@ -41,12 +42,12 @@ export const createProduct = async (
       image,
       category,
       description: description || null,
-      price: price || null,
+      price: price ?? null,
     });
 
     const savedProduct = await product.save();
 
-    res.status(201).json(savedProduct);
+    res.status(HttpSuccess.Created).json(savedProduct);
   } catch (err) {
     if (err instanceof Error && err.message.includes('E11000')) {
       next(new ConflictError('Товар с таким заголовком уже существует'));

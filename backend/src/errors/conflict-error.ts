@@ -1,9 +1,11 @@
+import { HttpError } from '../http-status';
+
 class ConflictError extends Error {
   public statusCode: number;
 
   constructor(message: string) {
     super(message);
-    this.statusCode = 409;
+    this.statusCode = HttpError.Conflict;
   }
 }
 
